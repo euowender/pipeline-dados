@@ -1,0 +1,63 @@
+id_cliente;nome;email;cidade;estado;data_cadastro
+C0001;Diego Almeida;diego.almeida1@exemplo.com.br;Curitiba;PR;32/13/2025
+C0002;Heitor Esteves;heitor.esteves2@exemplo.com.br;Campinas;SP;07/10/2025
+C0003;Carla Santos;carla.santos3@exemplo.com.br;Salvador;BA;2025-01-17
+C0004;Ana Cardoso;ana.cardoso4@exemplo.com.br;Belo Horizonte;MG;30/04/2025
+C0005;Rafael Teixeira;rafael.teixeira5@exemplo.com.br;São Paulo;SP;2025-10-15
+C0006;Gisele Ribeiro;gisele.ribeiro6@exemplo.com.br;Salvador;BA;23/04/2025
+C0007;Otavio Santos;otavio.santos7@exemplo.com.br;Curitiba;PR;2025-01-04
+C0008;Fabio Nogueira;fabio.nogueira8@exemplo.com.br;Porto Alegre;RS;23/05/2025
+C0009;Elisa Gomes;elisa.gomes9@exemplo.com.br;Porto Alegre;RS;2025-02-22
+C0010;Carla Mendes;carla.mendes10@exemplo.com.br;Campinas;SP;03/07/2025
+C0011;Larissa Teixeira;larissa.teixeira11@exemplo.com.br;Curitiba;PR;2025-01-23
+C0012;Otavio Ribeiro;otavio.ribeiro12@exemplo.com.br;Campinas;SP;32/13/2025
+C0013;Carla Ribeiro;carla.ribeiro13@exemplo.com.br;Curitiba;PR;2025-07-05
+C0014;Thiago Gomes;thiago.gomes14@exemplo.com.br;Campinas;SP;24/01/2025
+C0015;Heitor Junqueira;heitor.junqueira15@exemplo.com.br;Campinas;SP;2025-04-30
+C0016;Diego Mendes;diego.mendes16@exemplo.com.br;Curitiba;PR;21/08/2025
+C0017;Larissa Ferreira;larissa.ferreira17@exemplo.com.br;Porto Alegre;RS;2025-07-01
+C0018;Gisele Ignacio;gisele.ignacio18@exemplo.com.br;Campinas;SP;29/03/2025
+C0019;Sofia Henriques;sofia.henriques19@exemplo.com.br;Rio de Janeiro;RJ;2025-08-25
+C0020;Marcos Ignacio;marcos.ignacio20@exemplo.com.br;Recife;PE;23/04/2025
+C0021;Kaique Barbosa;kaique.barbosa21@exemplo.com.br;Belo Horizonte;MG;2025-01-17
+C0022;Kaique Mendes;kaique.mendes22@exemplo.com.br;Curitiba;PR;03/02/2025
+C0023;Gisele Santos;gisele.santos23@exemplo.com.br;Porto Alegre;RS;2025-04-19
+C0024;Paula Mendes;paula.mendes24@exemplo.com.br;Fortaleza;CE;15/03/2025
+C0025;Igor Esteves;igor.esteves25@exemplo.com.br;Belo Horizonte;MG;2025-10-15
+C0026;Sofia Ignacio;sofia.ignacio26@exemplo.com.br;Goiânia;GO;08/08/2025
+C0027;Thiago Mendes;thiago.mendes27@exemplo.com.br;Porto Alegre;RS;2025-04-23
+C0028;Elisa Queiroz;elisa.queiroz28@exemplo.com.br;Fortaleza;CE;16/02/2025
+C0029;Bruno Dias;bruno.dias29@exemplo.com.br;Rio de Janeiro;RJ;2025-03-23
+C0030;Natalia Teixeira;natalia.teixeira30@exemplo.com.br;Campinas;SP;17/07/2025
+C0031;Marcos Teixeira;marcos.teixeira31@exemplo.com.br;Fortaleza;CE;2025-09-28
+C0032;Igor Ribeiro;igor.ribeiro32@exemplo.com.br;São Paulo;SP;28/02/2025
+C0033;Sofia Ignacio;sofia.ignacio33@exemplo.com.br;Porto Alegre;RS;2025-02-27
+C0034;Julia Nogueira;julia.nogueira34@exemplo.com.br;Rio de Janeiro;RJ;21/08/2025
+C0035;Ana Ignacio;ana.ignacio35@exemplo.com.br;Recife;PE;2025-04-02
+C0036;Rafael Dias;rafael.dias36@exemplo.com.br;Curitiba;PR;17/09/2025
+C0037;Vanessa Gomes;vanessa.gomes37@exemplo.com.br;Rio de Janeiro;RJ;2025-07-11
+C0038;Fabio Ribeiro;fabio.ribeiro38@exemplo.com.br;Recife;PE;01/01/2025
+C0039;Vanessa Klein;vanessa.klein39@exemplo.com.br;Fortaleza;CE;2025-01-10
+C0040;Diego Lopes;diego.lopes40@exemplo.com.br;Curitiba;PR;03/05/2025
+C0041;Bruno Henriques;bruno.henriques41@exemplo.com.br;Goiânia;GO;2025-02-10
+C0042;Carla Pinto;carla.pinto42@exemplo.com.br;Campinas;SP;30/09/2025
+C0043;Elisa Esteves;elisa.esteves43@exemplo.com.br;Fortaleza;CE;2025-10-09
+C0044;Fabio Ignacio;fabio.ignacio44@exemplo.com.br;Recife;PE;05/08/2025
+C0045;Gisele Ribeiro;gisele.ribeiro45 exemplo.br;Belo Horizonte;MG;2025-06-09
+C0046;Marcos Lopes;marcos.lopes46@exemplo.com.br;Fortaleza;CE;22/09/2025
+C0047;;otavio.dias47@exemplo.com.br;Belo Horizonte;MG;2025-04-26
+C0048;Carla Klein;carla.klein48@exemplo.com.br;São Paulo;SP;11/10/2025
+C0049;Heitor Santos;heitor.santos49@exemplo.com.br;Belo Horizonte;MG;2025-01-04
+C0050;Carla Barbosa;carla.barbosa50@exemplo.com.br;Belo Horizonte;MG;04/02/2025
+C0051;Bruno Klein;bruno.klein51@exemplo.com.br;Campinas;SP;2025-09-21
+C0052;Heitor Ignacio;heitor.ignacio52@exemplo.com.br;Fortaleza;CE;20/04/2025
+C0053;Sofia Esteves;sofia.esteves53@exemplo.com.br;Goiânia;GO;2025-10-23
+C0054;Paula Henriques;paula.henriques54@exemplo.com.br;Fortaleza;CE;28/07/2025
+C0055;Gisele Dias;gisele.dias55@exemplo.com.br;Campinas;SP;2025-08-09
+C0056;Larissa Nogueira;larissa.nogueira56@exemplo.com.br;Salvador;BA;28/08/2025
+C0057;Bruno Dias;bruno.dias57@exemplo.com.br;São Paulo;SP;2025-07-26
+C0058;Kaique Dias;kaique.dias58@exemplo.com.br;Belo Horizonte;MG;09/04/2025
+C0059;Gisele Ribeiro;gisele.ribeiro59@exemplo.com.br;Fortaleza;CE;2025-03-13
+C0060;Natalia Ferreira;natalia.ferreira60@exemplo.com.br;Curitiba;PR;25/08/2025
+C0001;Diego Almeida;diego.almeida1@exemplo.com.br;Curitiba;PR;32/13/2025
+C0002;Heitor Esteves;heitor.esteves2@exemplo.com.br;Campinas;SP;07/10/2025
