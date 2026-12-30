@@ -106,6 +106,7 @@ Duplicados por chave natural dentro do lote mantêm a última ocorrência e são
 - **Receita por mês**: soma dos pedidos concluídos por ano-mês, com contagem de pedidos e ticket médio do mês.
 - **Ticket médio**: receita total de pedidos concluídos dividida pelo número de pedidos.
 - **Top produtos**: produtos ordenados por receita, com itens vendidos e pedidos.
+- **Receita por categoria e por estado**: receita, pedidos, itens, ticket médio e participação percentual de cada grupo sobre a receita total de pedidos concluídos. Categoria ou estado vazio aparece com rótulo explícito, em vez de sumir do relatório.
 - **Clientes inadimplentes**: pagamentos não pagos com vencimento anterior à data de referência, agrupados por cliente, com total vencido e maior atraso em dias.
 - **Qualidade**: taxa de aceitação da última execução, motivos de quarentena e exemplos de registros rejeitados.
 
@@ -152,6 +153,8 @@ A imagem já executa o pipeline sobre os dados de exemplo durante o build, entã
 | `GET /saude` | Verificação de saúde |
 | `GET /api/resumo?referencia=AAAA-MM-DD` | Totais: receita, ticket médio, vencidos |
 | `GET /api/receita-mensal` | Receita e pedidos por mês |
+| `GET /api/receita-categoria` | Receita, pedidos e participação percentual por categoria de produto |
+| `GET /api/receita-estado` | Receita, pedidos e participação percentual por estado do cliente |
 | `GET /api/ticket-medio` | Ticket médio geral |
 | `GET /api/top-produtos?limite=5` | Produtos com maior receita |
 | `GET /api/inadimplentes?referencia=AAAA-MM-DD` | Clientes com pagamentos vencidos |
@@ -181,7 +184,7 @@ pip install pytest
 python -m pytest -q
 ```
 
-A suíte (114 testes) cobre extração (encoding, separadores, JSON), cada regra de qualidade, deduplicação, idempotência da carga, indicadores conferidos contra uma massa de valores calculados manualmente, a API HTTP ponta a ponta, a CLI, o gerador de dados e o agendador.
+A suíte (119 testes) cobre extração (encoding, separadores, JSON), cada regra de qualidade, deduplicação, idempotência da carga, indicadores conferidos contra uma massa de valores calculados manualmente, a API HTTP ponta a ponta, a CLI, o gerador de dados e o agendador.
 
 O script `scripts/conferencia.py` recalcula os indicadores diretamente das tabelas com SQL independente e compara com as respostas da API — útil como verificação após um deploy.
 

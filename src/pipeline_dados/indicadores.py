@@ -62,6 +62,49 @@ def receita_por_mes(banco: Banco) -> list[dict[str, Any]]:
     } for linha in linhas]
 
 
+def _receita_agrupada(banco: Banco, dimensao: str) -> list[dict[str, Any]]:
+    """Receita de pedidos concluídos agrupada por categoria ou estado.
+
+    A participação percentual é calculada sobre a receita total concluída,
+    com duas casas decimais. Categoria ou estado vazio recebe um rótulo
+    explícito, em vez de sumir do relatório.
+    """
+    if dimensao == "categoria":
+        rotulo = "CASE WHEN p.categoria = '' THEN 'sem categoria' ELSE p.categoria END"
+        juncao = "JOIN dim_produtos p ON p.id_produto = v.id_produto"
+    elif dimensao == "estado":
+        rotulo = "CASE WHEN c.estado = '' THEN 'sem estado' ELSE c.estado END"
+        juncao = "JOIN dim_clientes c ON c.id_cliente = v.id_cliente"
+    else:
+        raise ValueError(f"dimensão desconhecida: {dimensao}")
+    linhas = banco.consultar(
+        f"""
+        SELECT {rotulo} AS grupo, SUM(v.valor_centavos) AS receita,
+               COUNT(*) AS pedidos, SUM(v.quantidade) AS itens
+        FROM fato_vendas v {juncao}
+        WHERE v.status = 'concluido'
+        GROUP BY grupo ORDER BY receita DESC, grupo
+        """)
+    total = sum(int(linha["receita"]) for linha in linhas)
+    return [{
+        dimensao: linha["grupo"],
+        "receita": _com_reais(int(linha["receita"])),
+        "pedidos": int(linha["pedidos"]),
+        "itens": int(linha["itens"]),
+        "ticket_medio": _com_reais(int(linha["receita"]) // int(linha["pedidos"])),
+        "participacao_percentual": (
+            round(int(linha["receita"]) * 100 / total, 2) if total else 0.0),
+    } for linha in linhas]
+
+
+def receita_por_categoria(banco: Banco) -> list[dict[str, Any]]:
+    return _receita_agrupada(banco, "categoria")
+
+
+def receita_por_estado(banco: Banco) -> list[dict[str, Any]]:
+    return _receita_agrupada(banco, "estado")
+
+
 def ticket_medio(banco: Banco) -> dict[str, Any]:
     dados = resumo(banco)
     return {

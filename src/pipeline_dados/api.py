@@ -104,6 +104,10 @@ class Manipulador(BaseHTTPRequestHandler):
                 self._json(200, indicadores.resumo(self.banco, _parse_referencia(params)))
             elif url.path == "/api/receita-mensal":
                 self._json(200, indicadores.receita_por_mes(self.banco))
+            elif url.path == "/api/receita-categoria":
+                self._json(200, indicadores.receita_por_categoria(self.banco))
+            elif url.path == "/api/receita-estado":
+                self._json(200, indicadores.receita_por_estado(self.banco))
             elif url.path == "/api/ticket-medio":
                 self._json(200, indicadores.ticket_medio(self.banco))
             elif url.path == "/api/top-produtos":

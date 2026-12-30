@@ -106,3 +106,48 @@ def test_banco_vazio(banco):
     assert dados["ticket_medio"]["centavos"] == 0
     assert indicadores.receita_por_mes(banco) == []
     assert indicadores.qualidade_ultima_execucao(banco) is None
+
+
+def test_receita_por_categoria(banco, massa_conhecida):
+    _carregar(banco, massa_conhecida)
+    categorias = indicadores.receita_por_categoria(banco)
+    assert len(categorias) == 1
+    assert categorias[0]["categoria"] == "Eletrônicos"
+    assert categorias[0]["receita"]["centavos"] == 95000
+    assert categorias[0]["pedidos"] == 3
+    assert categorias[0]["itens"] == 5
+    assert categorias[0]["ticket_medio"]["centavos"] == 31666
+    assert categorias[0]["participacao_percentual"] == 100.0
+
+
+def test_receita_por_estado(banco, massa_conhecida):
+    _carregar(banco, massa_conhecida)
+    estados = indicadores.receita_por_estado(banco)
+    assert [(e["estado"], e["receita"]["centavos"], e["pedidos"]) for e in estados] == [
+        ("SP", 70000, 2), ("PR", 25000, 1)]
+    assert estados[0]["participacao_percentual"] == 73.68
+    assert estados[1]["participacao_percentual"] == 26.32
+    assert estados[0]["ticket_medio"]["centavos"] == 35000
+
+
+def test_receita_agrupada_ordena_e_rotula_vazio(banco):
+    executar_fonte_unica(banco, "clientes", [
+        {"id_cliente": "C1", "nome": "Ana", "email": "ana@exemplo.com", "estado": "SP"}])
+    executar_fonte_unica(banco, "produtos", [
+        {"id_produto": "P1", "nome": "Mouse", "categoria": "", "preco": "R$ 10,00"},
+        {"id_produto": "P2", "nome": "Cadeira", "categoria": "Móveis", "preco": "R$ 90,00"}])
+    executar_fonte_unica(banco, "pedidos", [
+        {"id_pedido": "V1", "id_cliente": "C1", "id_produto": "P1", "quantidade": 1,
+         "valor_total": "R$ 10,00", "data_pedido": "2025-03-10", "status": "concluido"},
+        {"id_pedido": "V2", "id_cliente": "C1", "id_produto": "P2", "quantidade": 1,
+         "valor_total": "R$ 90,00", "data_pedido": "2025-03-11", "status": "concluido"},
+        {"id_pedido": "V3", "id_cliente": "C1", "id_produto": "P2", "quantidade": 1,
+         "valor_total": "R$ 999,00", "data_pedido": "2025-03-12", "status": "cancelado"}])
+    categorias = indicadores.receita_por_categoria(banco)
+    assert [(c["categoria"], c["participacao_percentual"]) for c in categorias] == [
+        ("Móveis", 90.0), ("sem categoria", 10.0)]
+
+
+def test_receita_agrupada_banco_vazio(banco):
+    assert indicadores.receita_por_categoria(banco) == []
+    assert indicadores.receita_por_estado(banco) == []

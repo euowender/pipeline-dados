@@ -155,3 +155,13 @@ def test_referencia_invalida(servidor):
     with pytest.raises(urllib.error.HTTPError) as erro:
         _get(servidor, "/api/resumo?referencia=ontem")
     assert erro.value.code == 400
+
+
+def test_receita_categoria_e_estado(servidor):
+    status, categorias = _get(servidor, "/api/receita-categoria")
+    assert status == 200
+    assert categorias[0]["categoria"] == "Eletrônicos"
+    assert categorias[0]["participacao_percentual"] == 100.0
+    status, estados = _get(servidor, "/api/receita-estado")
+    assert status == 200
+    assert [e["estado"] for e in estados] == ["SP", "PR"]
